@@ -1,16 +1,14 @@
 window.INITIAL_DATA = {
-  "savedAt": 1795097500000,
+  "savedAt": 1795445971600,
   "activePeriod": "2026",
-  "activeMonth": "ALL",
-  "selectedDate": "2026-11-22",
-  "currentView": "split",
-  "categoryFilter": "all",
+  "activeMonth": "11",
+  "selectedDate": "2026-12-06",
   "uiText": {
     "ui-eyebrow": "壹出好戏剧团 · 2026—2027 近期活动一览与日程表",
     "ui-badge": "话剧演出 · 主题活动 · 法定节假日与补班标记",
     "ui-main-title": "壹出好戏剧团 · 近期活动一览表",
-    "ui-slogan": "壹出好戏，永不停戏 · 用戏剧连接彼此，让热爱点亮舞台",
-    "ui-intro-body": "“壹出好戏”剧团成立于2024年。以“壹出好戏，永不停戏”为口号，聚集了导演、演员、摄影、摄像、舞美、传播、商务等领域人才，为爱发电，只为舞台上的梦想。壹出好戏剧团是一个一起开心演戏，建立友谊，制造乐趣的社群。秉持着“自由”与“开放”的文化，欢迎每一个有热情，有梦想的朋友。",
+    "ui-slogan": "壹出好戏，永不停戏",
+    "ui-intro-body": "“壹出好戏”剧团，简称壹出好戏，成立于2024年。以“壹出好戏，永不停戏”为口号，聚集了导演、演员、摄影、摄像、舞美、传播、商务等领域人才，为爱发电，只为舞台上的梦想。壹出好戏剧团是一个一起开心演戏，建立友谊，制造乐趣的社群。秉持着“自由”与“开放”的文化，欢迎每一个有热情，有梦想的朋友。",
     "calendar-title": "活动日历（含中国法定假期与补班标记）"
   },
   "holidays": {
@@ -98,142 +96,146 @@ window.INITIAL_DATA = {
     "2027-10-09": "国庆节后调休补班（周六补班）"
   },
   "customDayStatus": {},
-  "projects": [
-    {
-      "id": "proj-1",
-      "status": "online",
-      "name": "《无人生还》经典悬疑话剧演读",
-      "shows": 12,
-      "rehearsals": 18,
-      "schedule": "每周日 14:00 - 17:00",
-      "desc": "阿加莎·克里斯蒂经典传世之作，沉浸式围读与角色深度体验。",
-      "manager": {
-        "pmName": "林小戏",
-        "pmTitle": "项目制作人",
-        "pmDesc": "负责剧场统筹、演读安排及演员协调",
-        "pmQr": ""
-      }
-    },
-    {
-      "id": "proj-2",
-      "status": "online",
-      "name": "《雷雨》经典片段戏剧展演",
-      "shows": 6,
-      "rehearsals": 10,
-      "schedule": "双周六 14:00 - 17:30",
-      "desc": "中国话剧巅峰之作，张力十足的家庭伦理悲剧围读。",
-      "manager": {
-        "pmName": "陈言语",
-        "pmTitle": "剧团执行制作",
-        "pmDesc": "经典剧目排演、排练厅日常安排",
-        "pmQr": ""
-      }
-    },
-    {
-      "id": "proj-3",
-      "status": "preparing",
-      "name": "《暗恋桃花源》跨界先锋版",
-      "shows": 0,
-      "rehearsals": 4,
-      "schedule": "筹备中 / 招募演员",
-      "desc": "悲喜交错的当代经典，全新导演构想与舞台形体探索。",
-      "manager": {
-        "pmName": "张导演",
-        "pmTitle": "艺术指导/主理",
-        "pmDesc": "新剧孵化招募、戏剧工作坊统筹",
-        "pmQr": ""
-      }
-    }
-  ],
   "activities": [
     {
-      "id": "act-20261122-1",
-      "date": "2026-11-22",
-      "time": "14:00",
-      "category": "drama",
-      "title": "话剧演读会《无人生还》",
-      "location": "上海·静安区壹出好戏排演剧场",
-      "link": "#小程序://粗门/IX7JsenQZCDoTot",
-      "showFlow": true,
-      "flowRows": [
-        {
-          "startTime": "14:00",
-          "duration": "15分钟",
-          "content": "主持人开场与社群破冰"
-        },
-        {
-          "startTime": "14:15",
-          "duration": "15分钟",
-          "content": "角色分发与围读背景导赏"
-        },
-        {
-          "startTime": "14:30",
-          "duration": "60分钟",
-          "content": "《无人生还》上半场剧本围读展演"
-        },
-        {
-          "startTime": "15:30",
-          "duration": "15分钟",
-          "content": "中场休息 & 精致茶歇"
-        },
-        {
-          "startTime": "15:45",
-          "duration": "60分钟",
-          "content": "《无人生还》下半场高潮对戏与谢幕合影"
-        }
-      ]
-    },
-    {
-      "id": "act-20261122-2",
-      "date": "2026-11-22",
-      "time": "18:30",
+      "id": "act-mwp1ajpl-w7j",
+      "date": "2026-11-21",
+      "time": "13:30",
       "category": "rehearsal",
-      "title": "《无人生还》主创组夜间调度排练",
-      "location": "上海·静安区壹出好戏排演剧场",
-      "link": "#",
+      "title": "🌟🌟排练+角色招募｜阿加莎巅峰之作《无人生还》",
+      "location": "长征镇祥和党群服务中心",
+      "link": "https://wxmpurl.cn/xbcwN3hutPu",
       "showFlow": false,
       "flowRows": []
     },
     {
-      "id": "act-20261129-1",
+      "id": "act-mwqo1huj-8zv",
+      "date": "2026-11-28",
+      "time": "09:30",
+      "category": "rehearsal",
+      "title": "🌟🌟排练观摩｜阿加莎巅峰之作《无人生还》",
+      "location": "长征镇祥和党群服务中心",
+      "link": "weixin://dl/business/?t=1c5sfrX7k5u",
+      "showFlow": false,
+      "flowRows": []
+    },
+    {
+      "id": "act-mwqo1zxw-zzy",
       "date": "2026-11-29",
       "time": "14:00",
       "category": "drama",
-      "title": "话剧演读会《无人生还》",
-      "location": "上海·普陀区真光路1433弄1号2楼",
-      "link": "#小程序://粗门/IX7JsenQZCDoTot",
+      "title": "🌟🌟演读会观众招募｜阿加莎巅峰之作《无人生还》",
+      "location": "长征镇祥和党群服务中心",
+      "link": "weixin://dl/business/?t=vryB0af0P3b",
       "showFlow": false,
       "flowRows": []
     },
     {
-      "id": "act-20261205-1",
-      "date": "2026-12-05",
-      "time": "15:00",
-      "category": "activity",
-      "title": "剧团两周年庆典暨新人破冰派对",
-      "location": "上海·黄浦区M50创意园活动中心",
-      "link": "#小程序://粗门/IX7JsenQZCDoTot",
-      "showFlow": false,
-      "flowRows": []
-    },
-    {
-      "id": "act-20261212-1",
-      "date": "2026-12-12",
+      "id": "act-mws49x4j-ogp",
+      "date": "2026-11-29",
       "time": "14:00",
-      "category": "drama",
-      "title": "《雷雨》经典片段戏剧展演与对戏",
-      "location": "上海·静安区壹出好戏排演剧场",
-      "link": "#小程序://粗门/IX7JsenQZCDoTot",
+      "category": "theme",
+      "title": "🌟🌟别emo了！这里有个喜剧综艺请你当主角",
+      "location": "梦想驿站",
+      "link": "weixin://dl/business/?t=nOBQCY1ionv",
       "showFlow": false,
       "flowRows": []
     },
     {
-      "id": "act-20261212-2",
+      "id": "act-mws4b7bf-ubn",
+      "date": "2026-12-06",
+      "time": "14:00",
+      "category": "theme",
+      "title": "🌟🌟别emo了！这里有个喜剧综艺请你当主角",
+      "location": "梦想驿站",
+      "link": "weixin://dl/business/?t=5Xdu9alL19o",
+      "showFlow": false,
+      "flowRows": []
+    },
+    {
+      "id": "act-mws4di8n-6bz",
+      "date": "2026-12-13",
+      "time": "14:00",
+      "category": "theme",
+      "title": "🌟🌟别emo了！这里有个喜剧综艺请你当主角",
+      "location": "梦想驿站",
+      "link": "weixin://dl/business/?t=e7l0g4uvZpk",
+      "showFlow": false,
+      "flowRows": []
+    },
+    {
+      "id": "act-mws4drem-7ry",
+      "date": "2026-12-20",
+      "time": "14:00",
+      "category": "theme",
+      "title": "🌟🌟别emo了！这里有个喜剧综艺请你当主角",
+      "location": "梦想驿站",
+      "link": "weixin://dl/business/?t=whnt9weiNTn",
+      "showFlow": false,
+      "flowRows": []
+    },
+    {
+      "id": "act-mws4dyjc-l9f",
+      "date": "2026-12-27",
+      "time": "14:00",
+      "category": "theme",
+      "title": "🌟🌟别emo了！这里有个喜剧综艺请你当主角",
+      "location": "梦想驿站",
+      "link": "weixin://dl/business/?t=z5qlKtezAva",
+      "showFlow": false,
+      "flowRows": []
+    },
+    {
+      "id": "act-mws4e77t-56u",
+      "date": "2026-12-06",
+      "time": "14:00",
+      "category": "rehearsal",
+      "title": "🌟🌟话剧排练｜《归队》招募幕后人才",
+      "location": "半淞园路街道党群服务中心",
+      "link": "weixin://dl/business/?t=iwqqEUNTwqb",
+      "showFlow": false,
+      "flowRows": []
+    },
+    {
+      "id": "act-mws4envh-y19",
+      "date": "2026-12-20",
+      "time": "14:00",
+      "category": "rehearsal",
+      "title": "🌟🌟话剧排练｜《归队》招募幕后人才",
+      "location": "半淞园路街道党群服务中心",
+      "link": "weixin://dl/business/?t=BIhmThCgJRt",
+      "showFlow": false,
+      "flowRows": []
+    },
+    {
+      "id": "act-mws4eto1-ier",
+      "date": "2026-12-27",
+      "time": "14:00",
+      "category": "rehearsal",
+      "title": "🌟🌟话剧排练｜《归队》招募幕后人才",
+      "location": "半淞园路街道党群服务中心",
+      "link": "weixin://dl/business/?t=8CeoQVm20ni",
+      "showFlow": false,
+      "flowRows": []
+    },
+    {
+      "id": "act-mws4ezgz-xbp",
+      "date": "2026-12-13",
+      "time": "14:00",
+      "category": "rehearsal",
+      "title": "🌟🌟话剧排练｜《归队》招募幕后人才",
+      "location": "半淞园路街道党群服务中心",
+      "link": "weixin://dl/business/?t=UmfwSicDEqn",
+      "showFlow": false,
+      "flowRows": []
+    },
+    {
+      "id": "act-mws4hyjp-4rg",
       "date": "2026-12-12",
-      "time": "18:30",
-      "category": "activity",
-      "title": "戏剧声台形表深度体验工作坊",
-      "location": "上海·静安区壹出好戏排演剧场",
+      "time": "19:00",
+      "category": "drama",
+      "title": "🌟🌟免费观剧现场招募小演员",
+      "location": "上海宝山万达广场",
       "link": "#小程序://粗门/IX7JsenQZCDoTot",
       "showFlow": false,
       "flowRows": []
