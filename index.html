@@ -92,12 +92,16 @@ body {
   .tab { padding: 10px 10px; font-size: 13px; }
 }
 @media (max-width: 600px) {
-  .topbar { padding: 12px 14px; }
-  .container { padding: 0 12px 32px; margin: 14px auto; }
-  .venue-summary-grid { grid-template-columns: 1fr; }
-  .venue-stats { grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .venue-stat-box { padding: 6px 8px; }
+  html, body { overflow-x: hidden; max-width: 100%; }
+  .topbar { padding: 12px 14px; flex-wrap: wrap; gap: 10px; }
+  .topbar-actions { width: 100%; justify-content: flex-end; flex-wrap: wrap; }
+  .container { padding: 0 12px 32px; margin: 14px auto; width: 100%; box-sizing: border-box; }
+  .venue-summary-grid { grid-template-columns: 1fr; gap: 12px; }
+  .venue-card { padding: 14px; min-width: 0; width: 100%; box-sizing: border-box; }
+  .venue-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .venue-stat-box { padding: 6px 8px; min-width: 0; }
   .venue-stat-num { font-size: 17px; }
+  .venue-mini-item { flex-wrap: wrap; word-break: break-word; }
 }
 .tab-divider { width: 1px; height: 20px; background: var(--border); margin: 0 6px; }
 .tab {
@@ -140,12 +144,13 @@ body {
 .section-header h2, .section-header h3 { font-size: 16px; font-weight: 600; }
 
 .venue-summary-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
   gap: 16px;
 }
 .venue-card {
   background: var(--card); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 10px;
+  min-width: 0; box-sizing: border-box;
 }
 .venue-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .venue-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -811,45 +816,36 @@ input:focus, select:focus { outline: none; border-color: var(--primary); }
     <!-- 视图 3：独立场地工作区 -->
     <section id="view-venue" class="view">
       <div class="venue-header" id="venueWorkspaceHeader">
-      <div class="card" style="margin-bottom:14px;border-left:5px solid #db2777;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+      <div class="card" style="margin-bottom:14px;border-left:5px solid #2563eb;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
         <div style="flex:1;min-width:280px;">
-          <h2 style="margin-bottom:6px;">📍 张杨北路 1138 号</h2>
+          <h2 style="margin-bottom:6px;">📍 真光路1433弄 1 号2楼</h2>
           <div class="venue-meta-row">
-            <span class="hours-tag">🕒 可约时间：周一至周日 10:00～21:00</span>
-            <span class="manager-tag">👤 管辖：王老师</span>
-            <span>可免费停车，需要提前报备车牌号 · 本页仅管理该场地排期，提交时自动校验时间冲突</span>
+            <span class="hours-tag">🕒 可约时间：周一至周日 10:00～20:00</span>
+            <span class="manager-tag">👤 管辖：张老师</span>
+            <span>无免费停车，可停对面商场（10元/小时） · 本页仅管理该场地排期，提交时自动校验时间冲突</span>
           </div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
-          <button class="btn btn-secondary btn-sm" id="btnEditVenueInfo" data-venue-id="zhangyang">
+          <button class="btn btn-secondary btn-sm" id="btnEditVenueInfo" data-venue-id="zhenguang">
             ✏️ 编辑地点信息
           </button>
           <button class="btn btn-secondary btn-sm" id="btnLockAdmin" title="锁定权限并退出当前场地管理">🔒 锁定退出</button>
         </div>
       </div>
-      
-      <div class="zy-task-box" style="margin-bottom:14px;">
-        <div class="zy-task-title">
-          <span>📂 用户已上传的承诺书与申请表（管理员下载区）</span>
-          <span class="muted small">共 0 份可下载文件</span>
-        </div>
-        <div class="doc-dl-links" style="flex-direction:row;flex-wrap:wrap;gap:8px;">
-          <span class="muted small">暂无用户上传的文件，用户在「张杨北路」卡片或预约弹窗上传后将显示在此处。</span>
-        </div>
-      </div></div>
+      </div>
       <div class="card form-card">
         <h3>📝 在当前场地快速预约</h3>
         <form id="inlineBookingForm" class="booking-form" novalidate="">
-          <input type="hidden" id="inlineVenue" value="张杨北路 1138 号">
+          <input type="hidden" id="inlineVenue" value="真光路1433弄 1 号2楼">
           <div class="form-grid">
             <label>预约日期 *<input type="date" id="inlineDate"></label>
             <label>开始时间 (24小时制) *<select id="inlineStart"><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option><option value="23:00">23:00</option><option value="23:30">23:30</option></select></label>
             <label>结束时间 (24小时制) *<select id="inlineEnd"><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option><option value="23:00">23:00</option><option value="23:30">23:30</option></select></label>
             <label>人数 *<input type="number" id="inlinePeople" min="1" max="100" value="6"></label>
-            <label>主题活动 *<input type="text" id="inlineTopic" placeholder="如：《无人生还》排练" class=""></label>
-            <label>联系人 *<input type="text" id="inlineContact" placeholder="姓名/昵称" class=""></label>
-            <label>联系电话 *<input type="tel" id="inlinePhone" placeholder="11位数字手机号" maxlength="11" inputmode="numeric" class=""></label>
-            <label id="inlinePlateWrap" style="">车牌信息 *（张杨北路专属）<input type="text" id="inlinePlate" placeholder="如：沪A·12345（无车可填无）" class=""></label>
+            <label>主题活动 *<input type="text" id="inlineTopic" placeholder="如：《无人生还》排练"></label>
+            <label>联系人 *<input type="text" id="inlineContact" placeholder="姓名/昵称"></label>
+            <label>联系电话 *<input type="tel" id="inlinePhone" placeholder="11位数字手机号" maxlength="11" inputmode="numeric"></label>
+            <label id="inlinePlateWrap" style="display:none;">车牌信息 *（张杨北路专属）<input type="text" id="inlinePlate" placeholder="如：沪A·12345（无车可填无）"></label>
             <label>备注（选填）<input type="text" id="inlineNote" placeholder="可选，如20:30需结束"></label>
           </div>
           <div class="form-actions">
@@ -866,9 +862,47 @@ input:focus, select:focus { outline: none; border-color: var(--primary); }
           <thead>
             <tr id="venueTableHead">
         <th>日期 / 星期</th><th>时段</th><th>人数</th><th>主题活动</th>
-        <th>联系人 / 电话</th><th>车牌信息</th><th>承诺书 / 申请表</th><th>状态</th><th>备注</th><th>操作</th></tr>
+        <th>联系人 / 电话</th><th>状态</th><th>备注</th><th>操作</th></tr>
           </thead>
-          <tbody id="venueTableBody"><tr><td colspan="10" class="muted" style="text-align:center;padding:28px;">当前场地暂无有效预约</td></tr></tbody>
+          <tbody id="venueTableBody">
+      <tr class="">
+        
+        <td>2026-12-26 <span class="muted">周六</span></td>
+        <td><b>10:00 - 20:00</b></td>
+        <td>10 人</td>
+        <td>《无人生还》排练</td>
+        <td>思子<br><span class="muted small">18818262445</span></td>
+        
+        
+        <td><span class="badge badge-confirmed">已确认 ✓</span></td>
+        <td class="muted small">-</td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-secondary btn-sm btn-check-active" data-act="confirm" data-id="bk_002" title="打勾：确认可预约">✓</button>
+          <button class="btn btn-secondary btn-sm " data-act="conflict" data-id="bk_002" title="打叉：标记为有冲突">✕</button>
+          <button class="btn btn-secondary btn-sm" data-act="copy" data-id="bk_002" title="复制预约格式">📋</button>
+          <button class="btn btn-secondary btn-sm" data-act="edit" data-id="bk_002">编辑</button>
+          <button class="btn btn-danger-ghost btn-sm" data-act="delete" data-id="bk_002">删除</button>
+        </td>
+      </tr>
+      <tr class="">
+        
+        <td>2026-12-27 <span class="muted">周日</span></td>
+        <td><b>10:00 - 20:00</b></td>
+        <td>10 人</td>
+        <td>《无人生还》排练、第二场演读会</td>
+        <td>思子<br><span class="muted small">18818262445</span></td>
+        
+        
+        <td><span class="badge badge-confirmed">已确认 ✓</span></td>
+        <td class="muted small">-</td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-secondary btn-sm btn-check-active" data-act="confirm" data-id="bk_003" title="打勾：确认可预约">✓</button>
+          <button class="btn btn-secondary btn-sm " data-act="conflict" data-id="bk_003" title="打叉：标记为有冲突">✕</button>
+          <button class="btn btn-secondary btn-sm" data-act="copy" data-id="bk_003" title="复制预约格式">📋</button>
+          <button class="btn btn-secondary btn-sm" data-act="edit" data-id="bk_003">编辑</button>
+          <button class="btn btn-danger-ghost btn-sm" data-act="delete" data-id="bk_003">删除</button>
+        </td>
+      </tr></tbody>
         </table>
       </div>
     </section>
@@ -927,8 +961,8 @@ input:focus, select:focus { outline: none; border-color: var(--primary); }
   <div id="alertModal" class="modal modal-top hidden">
     <div class="modal-box">
       <div class="modal-title" style="color:var(--danger);">❗ 信息填写不完整或格式有误</div>
-      <p id="alertModalMsg" class="muted" style="margin-bottom:10px;">除备注外，其余信息均为必填项，请补充标红方框：</p>
-      <ul id="alertModalList" class="alert-list"><li>请填写「主题活动」</li><li>请填写「联系人」</li><li>联系电话只能填写数字，需要填写 11 位数字的手机号</li><li>请填写「车牌信息」</li></ul>
+      <p id="alertModalMsg" class="muted" style="margin-bottom:10px;"></p>
+      <ul id="alertModalList" class="alert-list"></ul>
       <div class="modal-actions">
         <button class="btn btn-primary" id="btnAlertOk">我知道了，去补充</button>
       </div>
@@ -1015,7 +1049,7 @@ input:focus, select:focus { outline: none; border-color: var(--primary); }
         <label>管理员密码
           <input type="password" id="adminPasswordInput" placeholder="请输入管理员密码" required="" autocomplete="off">
         </label>
-        <div id="adminAuthError" class="conflict-hint"></div>
+        <div id="adminAuthError" class="conflict-hint">密码错误，请重试</div>
         <div class="modal-actions">
           <button type="button" class="btn btn-secondary" id="btnAdminAuthCancel">取消</button>
           <button type="submit" class="btn btn-primary">解锁编辑</button>
@@ -1073,7 +1107,7 @@ input:focus, select:focus { outline: none; border-color: var(--primary); }
             <span class="toolbar-sep"></span>
             <button type="button" data-history="reset" style="color:#b45309;" title="恢复为系统初始预定规范">↺ 恢复默认规范</button>
           </div>
-          <div id="editRulesEditor" class="rich-editor" contenteditable="true"><div>1. <b>预约截止时间</b>：请各位组长 / 项目经理辛苦在 <mark style="background: rgb(254, 240, 138); color: rgb(146, 64, 14); padding: 1px 6px; border-radius: 4px; font-weight: 700;">每周六 22:00 前</mark> 填写好下周的预约信息。</div><div>2. <b>场地老师确认</b>：请各位老师辛苦在 <mark style="background:#fef08a;color:#92400e;padding:1px 6px;border-radius:4px;font-weight:700;">每周二 22:00 前</mark> 查看排期，在操作列点击 <b style="color:#16a34a;">✓</b> 确认可预约，或点击 <b style="color:#dc2626;">✕</b> 标记为有冲突。</div><div>3. <b>冲突处理原则</b>：如发现 <span style="color:#b45309;font-weight:700;">时间冲突（标黄行）</span>，请各位组长 / 项目经理及时联系相关剧组协调更换时间或场地，谢谢！</div></div>
+          <div id="editRulesEditor" class="rich-editor" contenteditable="true"></div>
         </div>
         <div class="modal-actions">
           <button type="button" class="btn btn-secondary" id="btnRulesEditCancel">取消</button>
@@ -1083,7 +1117,7 @@ input:focus, select:focus { outline: none; border-color: var(--primary); }
     </div>
   </div>
 
-  <div id="toast" class="toast hidden">规范已更新，云端同步失败：同步写入失败 (500)</div>
+  <div id="toast" class="toast">已进入超级管理员模式</div>
 
   <script>
 // 壹出好戏剧团 · 场地元数据与初始预约数据（来自 Excel《预约场地》）
